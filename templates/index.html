@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card glass">
+            <button id="mute-btn" class="mute-btn">🔊</button>
+            <h1>Career Forecast</h1>
+            <p class="subtitle">Enter your details to predict placement success</p>
+
+            <form id="predict-form">
+                <div class="input-group">
+                    <label for="cgpa">CGPA (0 - 10)</label>
+                    <input type="number" id="cgpa" name="cgpa" step="0.01" min="0" max="10" required
+                        placeholder="e.g. 8.5">
+                </div>
+
+                <div class="input-group">
+                    <label for="iq">IQ Score (70 - 200)</label>
+                    <input type="number" id="iq" name="iq" min="70" max="200" required placeholder="e.g. 120">
+                </div>
+
+                <button type="submit" id="predict-btn">Predict Future</button>
+            </form>
+
+            <div id="result" class="result-box hidden">
+                <div class="loader hidden"></div>
+                <div id="result-content">
+                    <h2 id="status-text"></h2>
+                    <p id="probability-text"></p>
+                    <div id="sad-emoji" class="hidden">😢</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-success" src="{{ url_for('static', filename='success.mp3') }}"></audio>
+    <audio id="audio-failure" src="{{ url_for('static', filename='failure.mp3') }}"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
